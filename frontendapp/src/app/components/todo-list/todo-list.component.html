@@ -1,0 +1,58 @@
+<div class="container py-5">
+
+  <!-- Formulaire d'ajout / modification -->
+  <div class="card shadow-lg p-4 mb-4 bg-light rounded">
+    <h2 class="text-center mb-3">{{ editMode ? '' : '' }}</h2>
+
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-control form-control-sm" placeholder="Titre" [(ngModel)]="newTodo.title">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control form-control-sm" placeholder="Description" [(ngModel)]="newTodo.description"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Date limite</label>
+      <input type="date" class="form-control form-control-sm" [(ngModel)]="newTodo.dueDate">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Priorité</label>
+      <select class="form-select form-select-sm" [(ngModel)]="newTodo.priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <button class="btn btn-primary btn-sm" (click)="addOrUpdateTodo()">
+        {{ editMode ? 'Modifier' : 'Ajouter' }}
+      </button>
+      <button *ngIf="editMode" class="btn btn-secondary btn-sm" (click)="resetForm()">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Liste des todos -->
+  <ul class="list-group">
+    <li *ngFor="let t of todos" class="list-group-item d-flex align-items-center justify-content-between rounded mb-2"
+        [class.list-group-item-success]="t.completed">
+
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" [checked]="t.completed" (change)="toggleCompleted(t)">
+        <label class="form-check-label ms-2">
+          {{ t.title }} ({{ t.priority }})
+        </label>
+      </div>
+
+      <div>
+        <button class="btn btn-warning btn-sm me-1" (click)="editTodo(t)">Modifier</button>
+        <button class="btn btn-danger btn-sm" (click)="deleteTodo(t.id)">Supprimer</button>
+      </div>
+    </li>
+  </ul>
+
+</div>

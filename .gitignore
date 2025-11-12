@@ -4,12 +4,14 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
-# Angular
-frontend/node_modules/
-frontend/dist/
-frontend/.angular/cache
-frontend/.vscode
+
+
 
 # OS
 .DS_Store
 Thumbs.db
+# Angular cache & build
+frontendapp/node_modules/
+frontendapp/dist/
+frontendapp/.angular/cache/
+frontend/.vscode
